@@ -1,5 +1,5 @@
 **Lessons:**
-* _12-09-2022_ - [Lesson 01 - Introduction and Kotlin Characteristics](#lesson-01)
+* _14-09-2022_ - [Lesson 01 - Introduction and Kotlin Characteristics](#lesson-01)
 
 ---
 
