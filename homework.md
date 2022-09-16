@@ -4,7 +4,7 @@ Share your source code with user `fmcarvalho` in a private Github repository nam
 
 Implement the `NaifDate` class and its member functions `nextMonth(): Int` and `addDays(inc: Int): NaifDate` according to the following behavior:
 
-```
+```kotlin
     println(NaifDate(28, 10, 2022).nextMonth()) // 11
     println(NaifDate(28, 11, 2022).nextMonth()) // 12
     println(NaifDate(28, 12, 2022).nextMonth()) // 1
@@ -15,3 +15,38 @@ Implement the `NaifDate` class and its member functions `nextMonth(): Int` and `
     val d2 = NaifDate(28, 12, 2022)
     println(d2.addDays(43)) // 9-2-2023
 ```
+
+## Homework 02 - FixedStack (_14-9-2022_)
+
+Define the new class `FixedStack` that implements the interface `Stack` with an immutable approach.
+
+<table>
+<tr>
+<td>
+
+```kotlin
+interface Stack<T> {
+    fun push(item: T) : Stack<T>
+    fun peek(): T
+    fun isEmpty(): Boolean
+    fun pop(): Stack<T>
+}
+```
+
+</td>
+<td>
+
+```kotlin
+class FixedStack<T> : Stack<T>{
+    private val head : Node<T>? = null
+
+    override fun push(item: T): Stack<T> = TODO("Not yet implemented")
+    override fun peek(): T = TODO("Not yet implemented")
+    override fun isEmpty(): Boolean = TODO("Not yet implemented")
+    override fun pop(): Stack<T> = TODO("Not yet implemented")
+}
+```
+
+</td>
+</tr>
+</table>
