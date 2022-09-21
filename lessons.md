@@ -2,6 +2,7 @@
 * _14-09-2022_ - [Lesson 01 - Introduction and Kotlin Characteristics](#lesson-01)
 * _16-09-2022_ - [Lesson 02 - Encapsulation and Limit Mutability](#lesson-02)
 * _16-09-2022_ - [Lesson 03 - Unit Testing](#lesson-03)
+* _21-09-2022_ - [Lesson 04 - Types](#lesson-04)
 
 ---
 
@@ -94,3 +95,21 @@ fun main() {
   * `assertFailsWith<ExceptionClass> { ... /* block */ ... }`
 ***
 * [Unit testing](https://en.wikipedia.org/wiki/Unit_testing)
+
+## <a name="lesson-04">Lesson 04 - Types</a>
+
+* Limit Mutability, E.g. Implementation of an immutable `FixedStack`
+* Implementation of an immutable `NaifDate`
+* Classes and data classes
+* Classes may have a primary constructor and one or more secondary constructors. 
+* The primary constructor is a part of the class header.
+* Initialization code can be placed in _initializer blocks_ prefixed with the `init` keyword.
+***
+* [Homework 03](homework#homework-03--naifdate-19-9-2022)
+
+## <a name="lesson-05">Lesson 05 - Types</a>
+
+*`Any` - the root of the Kotlin class hierarchy
+  * Canonical functions: `equals`, `hashCode` e `toString`
+* Modifiers: `abstract`, `open`, and `override`
+* E.g. `override fun toString(): String = "$day-$month-$year"`

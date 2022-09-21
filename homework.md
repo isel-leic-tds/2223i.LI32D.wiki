@@ -50,3 +50,8 @@ class FixedStack<T> : Stack<T>{
 </td>
 </tr>
 </table>
+
+
+## Homework 03 -NaifDate (_19-9-2022_)
+
+Fix bug in `addDays(days: Int)` of `NaifDate` of lesson 4 and implement unit tests to check the correct behavior of `NaifDate`.
