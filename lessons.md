@@ -3,6 +3,8 @@
 * _16-09-2022_ - [Lesson 02 - Encapsulation and Limit Mutability](#lesson-02)
 * _16-09-2022_ - [Lesson 03 - Unit Testing](#lesson-03)
 * _21-09-2022_ - [Lesson 04 - Types](#lesson-04)
+* _23-09-2022_ - [Lesson 05 - Types](#lesson-05)
+* _23-09-2022_ - [Lesson 06 - Enumerated Types](#lesson-06)
 
 ---
 
@@ -109,7 +111,41 @@ fun main() {
 
 ## <a name="lesson-05">Lesson 05 - Types</a>
 
-*`Any` - the root of the Kotlin class hierarchy
-  * Canonical functions: `equals`, `hashCode` e `toString`
+* `Any` - the root of the Kotlin class hierarchy
+* Canonical functions: `equals`, `hashCode` e `toString`
 * Modifiers: `abstract`, `open`, and `override`
 * E.g. `override fun toString(): String = "$day-$month-$year"`
+* Classes and data classes (provides implementation of canonical methods based on its properties)
+* Inspecting resulting data classes with `javap` (e.g. `toString()` and `equals()`)
+* Equality - Structural equality (`==` a check for `equals()`)
+* Referential equality (`===` two references point to the same object)
+* Properties with _custom accessors_ - called every time you access the property (this way you can implement a computed property)
+* Property _versus_ Custom getter:
+  * `val nextMonth = month % 12 + 1` => `private final int nestMonth;` (JVM field)
+  * `val nextMonth get() = month % 12 + 1` => `private final int getNextMonth();` (JVM function)
+
+## <a name="lesson-06">Lesson 06 - Enumerated Types</a>
+
+* Implement a prefix calculator for integer expressions.
+* Object oriented approach => `interface IntExpr { fun eval() : Int }`
+  * `IntExpr` `<|-----` `IntExprLiteral`
+  * `IntExpr` `<|-----` `IntExprOperator`
+* v1 – without typed operator - Operator is a `Char`
+* v2 – with a typed operator (i.e. Strongly Typed)
+* Enumerated Type (e.g. Kotlin `enum class`):
+  * A data type with a set of named values, i.e. _constants_ (e.g. `SUM`, `DIV`, etc)
+  * Each _constant_ is an instance of its enumerated type (e.g. `Operator`)
+* _Companion Object_ - its members can be called simply by using the class name as the qualifier (e.g. `Operator.parse(...)`)
+* E.g. 
+```kotlin
+enum class Operator(private val opr: Char) {
+  ...
+  companion object {
+      fun parse(opr: Char) : Operator {
+          return values().find { it.opr == opr } ?: throw IllegalArgumentException()
+      }
+  }
+}
+```
+***
+* [Homework 04](homework#homework-04---naifdate-21-9-2022)
