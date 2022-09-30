@@ -6,6 +6,8 @@
 * _23-09-2022_ - [Lesson 05 - Types](#lesson-05)
 * _23-09-2022_ - [Lesson 06 - Enumerated Types](#lesson-06)
 * _28-09-2022_ - [Lesson 07 - Polymorphism _versus_ Pattern Matching](#lesson-07)
+* _30-09-2022_ - [Lesson 08 - Domain model](#lesson-08)
+* _30-09-2022_ - [Lesson 09 - Manage instances and states](#lesson-09)
 
 ---
 
