@@ -5,6 +5,7 @@
 * _21-09-2022_ - [Lesson 04 - Types](#lesson-04)
 * _23-09-2022_ - [Lesson 05 - Types](#lesson-05)
 * _23-09-2022_ - [Lesson 06 - Enumerated Types](#lesson-06)
+* _28-09-2022_ - [Lesson 07 - Polymorphism _versus_ Pattern Matching](#lesson-06)
 
 ---
 
@@ -149,3 +150,24 @@ enum class Operator(private val opr: Char) {
 ```
 ***
 * [Homework 04](homework#homework-04---naifdate-21-9-2022)
+
+## <a name="lesson-07">Lesson 07 - Polymorphism _versus_ Pattern Matching</a>
+
+* Object declarations - `object` - _singleton_ pattern.
+* Operator overloading, e.g. binary operations
+* Association `--->` _versus_ Inheritance  `-----|>`
+* UML classes diagrams. 
+* E.g. `NaifDate` with `Month` and `IntExprOperator` with `Operator`
+* <a href="https://yuml.me/edit/e24d189d"><img height="300" src="https://yuml.me/e24d189d.svg"></a>
+* **Sealed** classes and interfaces represent restricted class hierarchies that provide more control over inheritance
+* `sealed` _versus_ `open`
+* Implementing functional approach for `IntExpr`
+* [Dynamic dispatch]( https://en.wikipedia.org/wiki/Dynamic_dispatch) (polymorphism) _versus_ [Pattern matching]( https://en.wikipedia.org/wiki/Pattern_matching)
+* E.g. dynamic dispatch - `invokeinterface`
+* E.g. pattern matching
+```kotlin
+fun IntExpr.eval(): Int = when(this) {
+    is IntExprLiteral -> nr
+    is IntExprOperator -> opr.eval(a.eval(), b.eval())
+}
+```
