@@ -267,3 +267,4 @@ val cmdQuitFp = CommandFp(
   * `foo<Int>()`
 * If the _type arguments_ can be inferred, for example, from the _actual parameters_, you can omit the _type arguments_
 * E.g. `Board` may be inferred in `readCommandsOop<Board>(mapOf("QUIT" to QuitCommandOop, ..))`
+* Refactor `tictactoe-ui` with an auxiliary `ui-generic` module. 
