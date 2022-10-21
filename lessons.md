@@ -11,6 +11,9 @@
 * _07-10-2022_ - [Lesson 10 - OOP _versus_ Functional](#lesson-10)
 * _07-10-2022_ - [Lesson 11 - Generics](#lesson-11)
 * _12-10-2022_ - [Lesson 12 - Unit test of console IO](#lesson-12)
+* _14-10-2022_ - Lesson 13 - Lab 1 - Workout
+* _14-10-2022_ - Lesson 14 - Lab 2 - Workout
+
 ---
 
 ## <a name="lesson-01">Lesson 01 - Introduction and Kotlin Characteristics</a>
@@ -285,3 +288,73 @@ val cmdQuitFp = CommandFp(
 fun redirectInOut(stmts: List<String>, block: () -> Unit) : List<String>
 ```
 
+## <a name="lesson-15">Lesson 15 - Storage, Data Mapper, Factory and Serialization</a>
+
+* Review development plan for TicTacToe:
+   1. [x] `tictactoe-model`
+   2. [x] `ui` – console single-device
+   3. [ ] `storage` - persistence in MongoDB or File system.
+   4. [ ] `ui` – console between different processes and/or devices
+   5. [ ] `gui` - graphical user interface
+* Design storage operations for `Board` of _tictactoe_ domain.
+* Use a _unique identifier_ such as a String `name`.
+* [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) - four basic operations of persistent storage.
+* Design generic interface `Storage<K, T>` inspired by [Data Mapper](https://martinfowler.com/eaaCatalog/dataMapper.html) design pattern.
+* Implementation of `FileStorage<K,V>` for file system.
+* Dependency of _factory_, i.e. `() -> T` inspired by [Abstract Factory Pattern](https://en.wikipedia.org/wiki/Abstract_factory_pattern)
+```kotlin
+interface Storage<K, T> {
+    fun new(id: K): T
+    fun load(id: K): T?
+    fun save(id: K, obj: T)
+    fun delete(id: K)
+}
+
+```
+* [Serialization](https://en.wikipedia.org/wiki/Serialization) -  process of translating _object state_ into a _stream_ that can be stored or transmitted, and reconstructed.
+* `serialize(object) -> stream`
+* `deserialize(stream) -> object`
+* Resulting _stream_ can be in binary or text format (e.g. XML, YAML, JSON, or other).
+* Given `obj: Any` then `deserialize(serialize(obj)) == obj`
+* Define interface for String serialization:
+```kotlin
+interface StringSerializer<T> {
+    fun write(obj: T): String
+    fun parse(input: String): T
+}
+```
+* Unit tests for `FileStorage` with a simple `DummyEntity`
+* Serialization of a complex graph of objects.
+* E.g. `Board` `--->` `Move` `--->` `Position`
+* Implement auxiliary functions `serialize()` and `deserializeTo...()` on each entity: `Board`, `Move`.
+* Unit test for `FileStorage<String, Board>` with a `StringSerializer<Board>`
+
+
+## <a name="lesson-16">Lesson 16 - Serialization</a>
+
+* Serialization of a complex graph of objects.
+* E.g. `Board` `--->` `Move` `--->` `Position`
+* Implement auxiliary functions `serialize()` and `deserializeTo...()` on each entity: `Board`, `Move`.
+* Unit test for `FileStorage<String, Board>` with a `StringSerializer<Board>`
+***
+* Serialization of `Board` with different kind of boards: `BoardRun`, `BoardDraw` and `BoardWin`.
+* `KClass` - Kotlin class information of a class.
+* Deserialization based on information of `KClass` of each object.
+```kotlin
+when(kind) {
+  BoardRun::class.simpleName -> BoardRun(moves, moves.last().player)
+  BoardDraw::class.simpleName -> BoardDraw(moves)
+  BoardWin::class.simpleName -> BoardWin(moves, moves.last().player)
+}
+```
+* `MyClass::class` -  getting the runtime reference to a Kotlin class.
+
+## <a name="lesson-17">Lesson 17 - TicTactToe between processes</a>
+
+* Remove argument Player (`X | O`) of command play, e.g. `play X 1 1`.
+* Instead of `play X 1 1` now should be `play 1 1`.
+* Each `tictactoe-ui` process should keep its `Player` and the `Board`.
+* New entity `Game`.
+* `data class Game(val name: String, val board: Board, val player: Player = CROSS)`
+* Reimplement commands for `Game`, i.e. `CommandOop<Game>`
+* New commands depend of `Storage<String, Board>`
