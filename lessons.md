@@ -13,6 +13,9 @@
 * _12-10-2022_ - [Lesson 12 - Unit test of console IO](#lesson-12)
 * _14-10-2022_ - Lesson 13 - Lab 1 - Workout
 * _14-10-2022_ - Lesson 14 - Lab 2 - Workout
+* _19-10-2022_ - [Lesson 15 - Storage, Data Mapper, Factory and Serialization](#lesson-15)
+* _21-10-2022_ - [Lesson 16 - Serialization](#lesson-16)
+* _21-10-2022_ - [Lesson 17 - TicTactToe between processes](#lesson-17)
 
 ---
 
