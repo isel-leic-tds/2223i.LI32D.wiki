@@ -16,6 +16,16 @@
 * _19-10-2022_ - [Lesson 15 - Storage, Data Mapper, Factory and Serialization](#lesson-15)
 * _21-10-2022_ - [Lesson 16 - Serialization](#lesson-16)
 * _21-10-2022_ - [Lesson 17 - TicTactToe between processes](#lesson-17)
+* _26-10-2022_ - **No classroom to replace lecturer on i31d**
+* _28-10-2022_ - Lesson 18 - Lab 3 - Workout
+* _28-10-2022_ - Lesson 19 - Lab 4 - Workout
+* _02-10-2022_ - [Lesson 20 - Storage with MongoDb](#lesson-20)
+* _04-11-2022_ - Lesson 21 - Lab 5 - Workout
+* _04-11-2022_ - Lesson 22 - Lab 6 - Workout
+* _09-11-2022_ - [Lesson 23 - Compose Intro](#lesson-23)
+* _11-11-2022_ - [Lesson 24 - TicTacToe GUI with Compose (single device without storage)](#lesson-24)
+* _11-11-2022_ - [Lesson 25 - Compose `Dialog` and `MenuBar`](#lesson-25)
+
 
 ---
 
@@ -361,3 +371,74 @@ when(kind) {
 * `data class Game(val name: String, val board: Board, val player: Player = CROSS)`
 * Reimplement commands for `Game`, i.e. `CommandOop<Game>`
 * New commands depend of `Storage<String, Board>`
+* Deploy and run tictactoe UI:
+```
+gradlew lesson17-tictactoe-ui-storage:jar
+java -jar lesson17-tictactoe-ui-storage\build\libs\lesson17-tictactoe-ui-storage.jar
+```
+
+## <a name="lesson-20">Lesson 20 - Storage with MongoDb</a>
+
+* MongoDB data model: _db_ `-->*` _collection_ `-->*` _document_
+* _collection_ like a folder or table and _document_ like a file or row.
+* cloud.mongodb.com: _organization_ `-->*` _project_ `-->*` _cluster_ `-->*` _db_
+* Implement `class MongoStorage<K : String, T>(...) : Storage<K, T>`
+* `tictactoe-ui-storage-mongo`
+
+## <a name="lesson-23">Lesson 23 - Compose Intro</a>
+
+[Compose Mental Model:](https://developer.android.com/jetpack/compose/mental-model)
+* _Declarative UI model_ `=>` regenerate the entire screen from scratch, then apply only the necessary changes.
+* _Compose_ is a declarative UI framework - build UI by defining a set of _composable functions_.
+* _composable function_ = take in data and emit UI elements. E.g.:
+```kotlin
+@Composable fun Greeting(name: String) { Text("Hello $name") }
+```
+* _composable function_ is idempotent and free of side-effects.
+  * _indempotent_ - behaves the same way when called multiple times with the same argument.
+  * _free of side-effects_, such as modifying properties or global variables.
+* When the user interacts with the UI, the UI raises _Events_ e.g. `onClick`.
+* _Events_ `=>` notify the app logic `=>` change the app's _State_
+* _State_ changes `=>` _composable functions_ are called with new data `=>` UI elements are redrawn
+* _Recomposition_:
+  * Composable functions can execute in any order
+  * Composable functions can run in parallel
+  * Recomposition skips as much as possible
+* _composable function's_ arguments are representations of the UI _State_.
+* [Managing State](https://developer.android.com/jetpack/compose/state)
+***
+* gradle _Run scripts_
+* InteliJ Settings - _Build and run using_: `Gradle`
+* `build.graddle.kts`:
+```kotlin
+plugins {
+    id('org.jetbrains.kotlin.jvm') version "1.7.20"
+    id("org.jetbrains.compose") version "1.2.0"
+}
+dependencies {
+    implementation(compose.desktop.currentOs)
+    ...
+}
+compose.desktop {
+    application {
+        mainClass = "pt.isel.AppKt"
+    }
+}
+```
+
+## <a name="lesson-24">Lesson 24 - TicTacToe GUI with Compose (single device without storage)</a>
+
+* Outline:
+  * [x] 1. [Compose Mental Model:](https://developer.android.com/jetpack/compose/mental-model)
+  * [x] 2. [Managing State](https://developer.android.com/jetpack/compose/state)
+  * [ ] 3. [Compose modifiers](https://developer.android.com/jetpack/compose/modifiers)
+  * [ ] 4. [Material Components and layouts](https://developer.android.com/jetpack/compose/layouts/material)
+***
+* TicTacToe GUI with Compose (single device without storage)
+  * `@Composable fun Cell(lin: Int, col: Int, player: Player?, action: (Position) -> Unit )`
+  * `@Composable fun BoardView(board: Board, action: (Position) -> Unit)`
+
+## <a name="lesson-25">Lesson 25 - Compose `Dialog` and `MenuBar`</a>
+
+* [Dialogs](https://github.com/JetBrains/compose-jb/tree/master/tutorials/Window_API_new#dialogs)
+* [MenuBar](https://github.com/JetBrains/compose-jb/tree/master/tutorials/Tray_Notifications_MenuBar_new#menubar)
