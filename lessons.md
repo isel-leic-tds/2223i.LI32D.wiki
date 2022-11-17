@@ -25,7 +25,9 @@
 * _09-11-2022_ - [Lesson 23 - Compose Intro](#lesson-23)
 * _11-11-2022_ - [Lesson 24 - TicTacToe GUI with Compose (single device without storage)](#lesson-24)
 * _11-11-2022_ - [Lesson 25 - Compose `Dialog` and `MenuBar`](#lesson-25)
-
+* _16-11-2022_ - [Lesson 26 - UI thread and blocking issues](#lesson-26)
+* _18-11-2022_ - [Lesson 27 - Non-blocking IO _versus_ Threads _versus_ Coroutines](#lesson-27)
+* _18-11-2022_ - [Lesson 28 - Coroutines](#lesson-28)
 
 ---
 
@@ -442,3 +444,47 @@ compose.desktop {
 
 * [Dialogs](https://github.com/JetBrains/compose-jb/tree/master/tutorials/Window_API_new#dialogs)
 * [MenuBar](https://github.com/JetBrains/compose-jb/tree/master/tutorials/Tray_Notifications_MenuBar_new#menubar)
+
+## <a name="lesson-26">Lesson 26 - UI thread and blocking issues</a>
+
+* Blocking IO, e.g.:
+  * File streams: `val str = file.readText()`
+  * MongoDB driver: `val doc = collection.findOneById(id)`
+  * HTTP: `val body = URL(...).readText()`
+* Blocking IO `=>` the _Result_ `==` _Returned value_, i.e. `str`, `doc`, `body`
+* Blocking IO `=>` the caller's _thread_ waits (i.e. _blocking_) for operation completion.
+* UI Thread is blocking whenever it performs blocking IO.
+* UI Thread is blocking `=>` GUI will freeze (e.g. circular tap shadow in the center of the board).
+<br>
+<img src="tictactoe-gui-freeze.png" width="200">
+
+## <a name="lesson-27">Lesson 27 - Non-blocking IO _versus_ Threads _versus_ Coroutines</a>
+
+* ["_For decades, as developers we are confronted with a problem to solve - how to prevent our applications from **blocking**._"](https://kotlinlang.org/docs/async-programming.html)
+* Synchronous Calls `=>` the _Result_ `==` _Returned value_ (_Blocking_)
+* Concurrent Calls `=>` [many approaches](https://kotlinlang.org/docs/async-programming.html):
+  1. Multithreading: `thread { r1 = f1() ... }; r2 = f2() ...` (**!!!! Blocking !!!**)
+  2. Callbacks: `f1 { err, r1 -> ... }; f2 { err, r2 -> ... }`
+  3. [Promises](https://en.wikipedia.org/wiki/Futures_and_promises): `f1().then { r1 -> ... }; f2().then { r2 -> ... };`
+  4. [Async function](https://en.wikipedia.org/wiki/Async/await): `async function foo { const r1 = await f1(); const r2 = await f2(); }`
+  5. Suspend function: `suspend fun foo() { val r1 = f1(); val r2 = f2(); }`
+* **Notice** 1. despite being **concurrent**, it is **blocking** each calling thread.
+* **Notice** 4. and 5. are running `f1()` and `f2()` **NOT concurrently** (although, **non-blocking**).
+* `requestChuckNorrisParallel()` - New thread to perform blocking IO.
+  * Avoid it !!!! Threads are for CPU bound work!
+* `requestChuckNorrisNio()` - With non-blocking IO via native JDK `HttpClient`.
+
+## <a name="lesson-28">Lesson 28 - Coroutines</a>
+
+* _Coroutine_ - instance of _suspendable_ computation.
+* A _coroutine_ is NOT bound to any particular _thread_.
+* _Structured Concurrency_:
+  *  new coroutines can be only launched in a specific CoroutineScope, which delimits the lifetime of the coroutine. 
+  * ensures that coroutines  are not lost and do not leak.
+  * An outer scope cannot complete until all its children coroutines complete.
+* Special functions:
+  * `launch {...} ` - _coroutine builder_ that starts a separate coroutine and returns a `Job` `<=>` `Promise<Void>`
+  * `async {...} ` - _coroutine builder_ that starts a separate coroutine and returns a `Deferred<T>` `<=>` `Promise<T>`
+  * `delay()` -  special _suspending function_
+  * `runBlocking {...}` - _coroutine builder_ that bridges the non-coroutine world with coroutines.
+  * `coroutineScope {...}` - used inside any suspending function to perform multiple concurrent operations.
