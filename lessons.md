@@ -473,6 +473,12 @@ compose.desktop {
 * `requestChuckNorrisParallel()` - New thread to perform blocking IO.
   * Avoid it !!!! Threads are for CPU bound work!
 * `requestChuckNorrisNio()` - With non-blocking IO via native JDK `HttpClient`.
+***
+* How to choose third party library for non-blocking IO?
+  1. Popularity
+  2. Idiomatic API according to the programming environment, e.g. kotlin idiomatic suspend functions.
+  3. Reliability => ensure it really uses native non-blocking IO.
+* !!! **NOTICE** !!! Many libraries with Asynchronous API are **not** using non-blocking IO techniques.
 
 ## <a name="lesson-28">Lesson 28 - Coroutines</a>
 
