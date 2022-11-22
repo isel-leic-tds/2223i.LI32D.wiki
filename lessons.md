@@ -479,6 +479,7 @@ compose.desktop {
   2. Idiomatic API according to the programming environment, e.g. kotlin idiomatic suspend functions.
   3. Reliability => ensure it really uses native non-blocking IO.
 * !!! **NOTICE** !!! Many libraries with Asynchronous API are **not** using non-blocking IO techniques.
+* Using `Ktor` library to implement suspend function `requestChuckNorris()`
 
 ## <a name="lesson-28">Lesson 28 - Coroutines</a>
 
