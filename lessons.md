@@ -495,3 +495,12 @@ compose.desktop {
   * `delay()` -  special _suspending function_
   * `runBlocking {...}` - _coroutine builder_ that bridges the non-coroutine world with coroutines.
   * `coroutineScope {...}` - used inside any suspending function to perform multiple concurrent operations.
+
+## <a name="lesson-29">Lesson 29 - TicTacToe GUI multi device</a>
+
+* New interface `StorageAsync` for non-blocking IO
+* `StorageAsync` `<|----` `FileStorageAsync` `---->` `AsynchronousFileChannel`
+* New `Game` extensions dealing with `StorageAsync`
+* New `GameState` commands launching coroutines to interact with `StorageAsync`
+* `InputDialog` for the name of the new game.
+
