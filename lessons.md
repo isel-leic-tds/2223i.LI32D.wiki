@@ -31,7 +31,7 @@
 * _23-11-2022_ - [Lesson 29 - TicTacToe GUI multi device](#lesson-29)
 * _25-11-2022_ - Lesson 30 - Lab 7 - `MongoStorageAsync` and beginning _checkers_ GUI compose 
 * _25-11-2022_ - [Lesson 31 - Composing suspending functions](#lesson-31)
-
+* _30-11-2022_ - [Lesson 32 - Exercises](#lesson-32)
 ---
 
 ## <a name="lesson-01">Lesson 01 - Introduction and Kotlin Characteristics</a>
@@ -512,3 +512,20 @@ compose.desktop {
 * Multiple HTTP requests concurrently.
 * [Composing suspending functions](https://kotlinlang.org/docs/composing-suspending-functions.html)
 * [Cancellation](https://kotlinlang.org/docs/cancellation-and-timeouts.html)
+
+## <a name="lesson-32">Lesson 32 - Exercises</a>
+
+[TDS-2122_T1-parte2.pdf](TDS-2122_T1-parte2.pdf)
+
+```kotlin
+fun main() = application {
+  MaterialTheme {
+    val state = WindowState(width= 250.dp, height= Dp.Unspecified)
+    Window(onCloseRequest= ::exitApplication, state= state, title= "Occupancy") {
+      MainContent()
+    }
+  }
+}
+```
+
+<img src="TDS-2122_T1-parte2.jpg" width="500">
