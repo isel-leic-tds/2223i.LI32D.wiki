@@ -32,6 +32,9 @@
 * _25-11-2022_ - Lesson 30 - Lab 7 - `MongoStorageAsync` and beginning _checkers_ GUI compose 
 * _25-11-2022_ - [Lesson 31 - Composing suspending functions](#lesson-31)
 * _30-11-2022_ - [Lesson 32 - Exercises](#lesson-32)
+* _02-12-2022_ - [Lesson 33 - Lab 8 - Workout](#lesson-33)
+* _02-12-2022_ - Lesson 34 - Lab 9 - Workout
+
 ---
 
 ## <a name="lesson-01">Lesson 01 - Introduction and Kotlin Characteristics</a>
@@ -529,3 +532,7 @@ fun main() = application {
 ```
 
 <img src="TDS-2122_T1-parte2.jpg" width="500">
+
+## <a name="lesson-33">Lesson 33 - Lab 8</a>
+
+* [Image And Icons Manipulations](https://github.com/JetBrains/compose-jb/tree/master/tutorials/Image_And_Icons_Manipulations)
