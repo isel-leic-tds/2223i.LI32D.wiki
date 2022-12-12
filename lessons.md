@@ -34,6 +34,9 @@
 * _30-11-2022_ - [Lesson 32 - Exercises](#lesson-32)
 * _02-12-2022_ - [Lesson 33 - Lab 8 - Workout](#lesson-33)
 * _02-12-2022_ - Lesson 34 - Lab 9 - Workout
+* _07-12-2022_ - [Lesson 35 - Constructors and Properties](#lesson-35)
+* _09-12-2022_ - Lesson 36 - Lab 10 - Workout
+* _09-12-2022_ - Lesson 37 - Lab 11 - Workout
 
 ---
 
@@ -536,3 +539,15 @@ fun main() = application {
 ## <a name="lesson-33">Lesson 33 - Lab 8</a>
 
 * [Image And Icons Manipulations](https://github.com/JetBrains/compose-jb/tree/master/tutorials/Image_And_Icons_Manipulations)
+
+## <a name="lesson-35">Lesson 35 - Constructors and Properties</a>
+
+* Primary and secondary [constructors](https://kotlinlang.org/docs/classes.html#constructors).
+* `init` - Initialization code in _initializer blocks_.
+* Default values in constructor parameters.
+* Defining properties in the primary constructor.
+* Getter in properties readOnly(`val`)
+* Setter on read/write properties (`var`)
+* Getters and Setters on global properties.
+* Late-init read/write properties (`lateinit`)
+* Delegated properties (`by`)
