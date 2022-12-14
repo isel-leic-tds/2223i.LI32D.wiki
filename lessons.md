@@ -31,12 +31,13 @@
 * _23-11-2022_ - [Lesson 29 - TicTacToe GUI multi device](#lesson-29)
 * _25-11-2022_ - Lesson 30 - Lab 7 - `MongoStorageAsync` and beginning _checkers_ GUI compose 
 * _25-11-2022_ - [Lesson 31 - Composing suspending functions](#lesson-31)
-* _30-11-2022_ - [Lesson 32 - Exercises](#lesson-32)
+* _30-11-2022_ - [Lesson 32 - Exam 1 2021](#lesson-32)
 * _02-12-2022_ - [Lesson 33 - Lab 8 - Workout](#lesson-33)
 * _02-12-2022_ - Lesson 34 - Lab 9 - Workout
 * _07-12-2022_ - [Lesson 35 - Constructors and Properties](#lesson-35)
 * _09-12-2022_ - Lesson 36 - Lab 10 - Workout
 * _09-12-2022_ - Lesson 37 - Lab 11 - Workout
+* _14-11-2022_ - [Lesson 38 - Exam 2 2021](#lesson-38)
 
 ---
 
@@ -519,7 +520,7 @@ compose.desktop {
 * [Composing suspending functions](https://kotlinlang.org/docs/composing-suspending-functions.html)
 * [Cancellation](https://kotlinlang.org/docs/cancellation-and-timeouts.html)
 
-## <a name="lesson-32">Lesson 32 - Exercises</a>
+## <a name="lesson-32">Lesson 32 - Exam 1 2021</a>
 
 [TDS-2122_T1-parte2.pdf](TDS-2122_T1-parte2.pdf)
 
@@ -551,3 +552,7 @@ fun main() = application {
 * Getters and Setters on global properties.
 * Late-init read/write properties (`lateinit`)
 * Delegated properties (`by`)
+
+## <a name="lesson-38">Lesson 38 - Exam 2 2021</a>
+
+[TDS-2122_T2.pdf](TDS-2122_T2.pdf)
