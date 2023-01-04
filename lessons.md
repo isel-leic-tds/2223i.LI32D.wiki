@@ -38,6 +38,9 @@
 * _09-12-2022_ - Lesson 36 - Lab 10 - Workout
 * _09-12-2022_ - Lesson 37 - Lab 11 - Workout
 * _14-11-2022_ - [Lesson 38 - Exam 2 2021](#lesson-38)
+* _16-12-2022_ - Lesson 39 - Lab 12 - Workout
+* _16-12-2022_ - Lesson 40 - Lab 13 - Workout
+* _14-11-2022_ - [Lesson 41 - Exam 1 2021](#lesson-41)
 
 ---
 
@@ -556,3 +559,7 @@ fun main() = application {
 ## <a name="lesson-38">Lesson 38 - Exam 2 2021</a>
 
 [TDS-2122_T2.pdf](TDS-2122_T2.pdf)
+
+## <a name="lesson-41">Lesson 41 - Exam 1 2021</a>
+
+[TDS-2122_T2.pdf](TDS-2122_T1.pdf)
